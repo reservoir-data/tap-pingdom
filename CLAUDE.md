@@ -6,7 +6,7 @@ This is a Singer tap for the Pingdom API, built with the Meltano Singer SDK. It 
 
 ## Technology Stack
 
-- **Python Version**: 3.12+ (main development on 3.15)
+- **Python Version**: 3.13+ (main development on 3.15)
 - **Package Manager**: uv (>=0.8 required)
 - **Build System**: hatchling with hatch-vcs for versioning
 - **Testing**: pytest with syrupy for snapshot testing
@@ -346,4 +346,4 @@ If pagination seems to stop early or loop infinitely:
 - Repository is currently private
 - Do NOT update `.copier-answers.yml` manually
 - Version is managed automatically via hatch-vcs from git tags
-- The project requires uv 0.8+ and Python 3.12+
+- The project requires uv 0.8+ and Python 3.13+
