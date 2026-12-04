@@ -17,7 +17,7 @@ import urllib.request
 import yaml
 
 OPENAPI_URL = "https://docs.pingdom.com/api/API_3.1.yaml"
-PATH = "tap_pingdom/openapi/openapi.json"
+PATH = "src/tap_pingdom/openapi/openapi.json"
 
 logging.basicConfig(format="%(levelname)s - %(message)s", level=logging.INFO)
 logger = logging.getLogger()
