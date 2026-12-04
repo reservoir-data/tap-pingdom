@@ -103,16 +103,16 @@ meltano run tap-pingdom target-jsonl
 
 ### Stream Implementation
 
-- Base class: `PingdomStream` in `tap_pingdom/client.py`
-- Stream definitions: `tap_pingdom/streams.py`
-- Schema utilities: `tap_pingdom/schema_utils.py` (for patching OpenAPI schemas)
+- Base class: `PingdomStream` in `src/tap_pingdom/client.py`
+- Stream definitions: `src/tap_pingdom/streams.py`
+- Schema utilities: `src/tap_pingdom/schema_utils.py` (for patching OpenAPI schemas)
 - All streams inherit from `PingdomStream` which extends `singer_sdk.RESTStream`
 
 ### Schema Definitions
 
 **OpenAPI vs Manual Schemas:**
 
-- OpenAPI schemas loaded from `tap_pingdom/openapi/openapi.json`
+- OpenAPI schemas loaded from `src/tap_pingdom/openapi/openapi.json`
 - Some streams use `StreamSchema(OPENAPI_SCHEMA, key="...")` for OpenAPI-based schemas
 - Many streams define schemas manually using `th.PropertiesList` - see NOTE comments in code for detailed explanations
 
@@ -274,7 +274,7 @@ When updating:
 
 ### Known OpenAPI Schema Issues
 
-The current OpenAPI spec has several issues that prevent using it for all streams (see NOTE comments in `tap_pingdom/streams.py` for detailed explanations):
+The current OpenAPI spec has several issues that prevent using it for all streams (see NOTE comments in `src/tap_pingdom/streams.py` for detailed explanations):
 
 **Type Errors to Report/Fix:**
 
@@ -311,7 +311,7 @@ pre-commit run --all-files
 
 ### Adding a New Stream
 
-1. Define the stream class in `tap_pingdom/streams.py` inheriting from `PingdomStream`
+1. Define the stream class in `src/tap_pingdom/streams.py` inheriting from `PingdomStream`
 1. Set required attributes: `name`, `path`, `primary_keys`, `replication_key`, `records_jsonpath`
 1. Define schema:
    - **Preferred**: Use `StreamSchema(OPENAPI_SCHEMA, key="ComponentName")` if available
@@ -319,7 +319,7 @@ pre-commit run --all-files
    - **Last resort**: Define manual schema with `th.PropertiesList` and add NOTE comment explaining why
 1. Override `get_url_params()` if custom parameters needed (e.g., limit, filters)
 1. Override `get_new_paginator()` if custom page size needed (default is 100)
-1. Add to `STREAM_TYPES` list in `tap_pingdom/tap.py` (or comment out if requires special permissions)
+1. Add to `STREAM_TYPES` list in `src/tap_pingdom/tap.py` (or comment out if requires special permissions)
 1. Add schema snapshot test in `tests/test_schema_evolution.py`
 1. Run tests and update snapshots
 

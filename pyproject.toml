@@ -103,7 +103,7 @@ max_supported_python = "3.15"
 table_format = "long"
 
 [tool.typos.files]
-extend-exclude = [ "tap_pingdom/openapi/openapi.json" ]
+extend-exclude = [ "src/tap_pingdom/openapi/openapi.json" ]
 
 [tool.mypy]
 warn_redundant_casts = true
@@ -149,15 +149,15 @@ env_list = [
 description = "check for unused, missing and transitive dependencies"
 dependency_groups = [ "dev" ]
 commands = [
-  [ "deptry", { replace = "posargs", default = [ "." ], extend = true } ],
+  [ "deptry", { replace = "posargs", default = [ "src", "scripts" ], extend = true } ],
 ]
 labels = [ "check" ]
 [tool.tox.env.typing]
 description = "type checks with mypy and ty"
 dependency_groups = [ "typing" ]
 commands = [
-  [ "mypy", { replace = "posargs", default = [ "tap_pingdom", "tests" ], extend = true } ],
-  [ "ty", "check", { replace = "posargs", default = [ "tap_pingdom", "tests" ], extend = true } ],
+  [ "mypy", { replace = "posargs", default = [ "src", "tests" ], extend = true } ],
+  [ "ty", "check", { replace = "posargs", default = [ "src", "tests" ], extend = true } ],
 ]
 labels = [ "check" ]
 [tool.tox.env_run_base]
